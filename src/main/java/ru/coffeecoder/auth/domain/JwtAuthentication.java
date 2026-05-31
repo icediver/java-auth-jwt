@@ -1,21 +1,29 @@
 package ru.coffeecoder.auth.domain;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import ru.coffeecoder.auth.entity.UserRole;
 
 import java.util.Collection;
-import java.util.Set;
+import java.util.Collections;
+import java.util.List;
 
+@Getter
+@Setter
 public class JwtAuthentication implements Authentication {
 
     private boolean authenticated;
     private String username;
     private String firstName;
-    private Set<UserRole> roles;
+    private UserRole role;
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() { return roles; }
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        if (role == null) return Collections.emptyList();
+        return List.of(new SimpleGrantedAuthority(role.name())); }
 
     @Override
     public Object getCredentials() { return null; }
@@ -37,27 +45,5 @@ public class JwtAuthentication implements Authentication {
     @Override
     public String getName() { return firstName; }
 
-    public String getUsername() {
-        return username;
-    }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public Set<UserRole> getRoles() {
-        return roles;
-    }
-
-    public void setRoles(Set<UserRole> roles) {
-        this.roles = roles;
-    }
 }

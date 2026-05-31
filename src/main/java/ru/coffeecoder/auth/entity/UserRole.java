@@ -1,11 +1,11 @@
 package ru.coffeecoder.auth.entity;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 
 public enum UserRole implements GrantedAuthority {
+    USER("USER"),
     ADMIN("ADMIN"),
-    USER("USER");
+    SUPER_ADMIN("SUPER_ADMIN");
 
     private final String vale;
 

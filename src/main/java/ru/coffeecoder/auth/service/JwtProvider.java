@@ -38,20 +38,20 @@ public class JwtProvider {
                 .subject(user.getLogin())
                 .expiration(accessExpiration)
                 .signWith(jwtAccessSecret)
-                .claim("roles", user.getRoles())
+                .claim("role", user.getRole().name())
                 .claim("firstName", user.getFirstName())
                 .compact();
     }
 
     public String generateRefreshToken(@NonNull User user) {
         final LocalDateTime now = LocalDateTime.now();
-        final Instant refreshExpirationInstant = now.plusMinutes(90).atZone(ZoneId.systemDefault()).toInstant();
+        final Instant refreshExpirationInstant = now.plusMinutes(55).atZone(ZoneId.systemDefault()).toInstant();
         final Date refreshExpiration = Date.from(refreshExpirationInstant);
         return Jwts.builder()
                 .subject(user.getLogin())
                 .expiration(refreshExpiration)
                 .signWith(jwtRefreshSecret)
-                .claim("roles", user.getRoles())
+                .claim("role", user.getRole().name())
                 .claim("firstName", user.getFirstName())
                 .compact();
     }

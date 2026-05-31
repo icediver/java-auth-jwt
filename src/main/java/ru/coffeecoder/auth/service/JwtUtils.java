@@ -16,16 +16,14 @@ public final class JwtUtils {
 
     public static JwtAuthentication generate(Claims claims) {
        final JwtAuthentication jwtInfoToken = new JwtAuthentication();
-       jwtInfoToken.setRoles(getRoles(claims));
+       String roleName = claims.get("role", String.class);
+       if (roleName != null) {
+           jwtInfoToken.setRole(UserRole.valueOf(roleName));
+       }
        jwtInfoToken.setFirstName(claims.get("firstName", String.class));
        jwtInfoToken.setUsername(claims.getSubject());
        return jwtInfoToken;
    }
 
-   private static Set<UserRole> getRoles(Claims claims) {
-       final List<String> roles = claims.get("roles", List.class);
-       return roles.stream()
-               .map(UserRole :: valueOf)
-               .collect(Collectors.toSet());
-   }
+
 }
