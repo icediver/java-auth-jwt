@@ -5,22 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.List;
-import java.util.Set;
-/*
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
-public class User {
-    private String login;
-    private String password;
-    private String firstName;
-    private String lastName;
-    private Set<UserRole> roles;
-}*/
 
 @Entity
 @Table(name = "users")
@@ -33,6 +18,9 @@ public class User  {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id", nullable = false)
     private int id;
+
+    @Column(name = "email_confirmed", nullable = false)
+    private boolean emailConfirmed = false;
 
     @Column(name = "login", nullable = false, length = 20)
     private String login;

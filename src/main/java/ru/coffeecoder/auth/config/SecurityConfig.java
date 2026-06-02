@@ -32,8 +32,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(
                         authz -> authz
-                                .requestMatchers("/api/auth/login", "api/auth/token", "/api/auth/register").permitAll()
-                                .anyRequest().authenticated()
+                                .requestMatchers( "/error", "/login",
+                                "/api/auth/login", "/api/auth/token", "/api/auth/register", "/api/auth/confirm").permitAll()
                 )
                 .addFilterAfter(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

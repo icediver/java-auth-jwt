@@ -1,31 +1,39 @@
 package ru.coffeecoder.auth.service;
 
 import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import ru.coffeecoder.auth.domain.dto.RegisterRequest;
 import ru.coffeecoder.auth.entity.User;
 import ru.coffeecoder.auth.entity.UserRole;
+import ru.coffeecoder.auth.entity.VerificationToken;
 import ru.coffeecoder.auth.exception.AuthException;
 import ru.coffeecoder.auth.repository.UserRepository;
+import ru.coffeecoder.auth.repository.VerificationTokenRepository;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.time.LocalDateTime;
+import java.util.*;
 
 @Service
 public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final VerificationTokenRepository tokenRepository;
+    private final EmailService emailService;
+    private final JavaMailSender mailSender;
+    private final String baseUrl;
 
     @Autowired
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(@Value("${app.base-url}") String baseUrl, UserRepository userRepository, PasswordEncoder passwordEncoder, VerificationTokenRepository tokenRepository, EmailService emailService, JavaMailSender mailSender) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.tokenRepository = tokenRepository;
+        this.emailService = emailService;
+        this.mailSender = mailSender;
+        this.baseUrl = baseUrl;
     }
 
     public Optional<User> getByLogin(@NonNull String login) {
@@ -33,7 +41,7 @@ public class UserService {
         return userRepository.findByLogin(login);
     }
 
-    public User register(RegisterRequest request) {
+    public void register(RegisterRequest request) {
         // Проверка, существует ли пользователь
         if (userRepository.findByLogin(request.getLogin()).isPresent()) {
             throw new AuthException("Пользователь с таким логином уже существует");
@@ -48,7 +56,18 @@ public class UserService {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setRole(UserRole.USER); // роль по умолчанию
+        user.setEmailConfirmed(false);
         // Сохраняем
-        return userRepository.save(user);
+        userRepository.save(user);
+
+        //Генерация токена
+        String token = UUID.randomUUID().toString();
+        LocalDateTime expire = LocalDateTime.now().plusDays(1);
+        VerificationToken verificationToken = new VerificationToken(user, token, expire);
+        tokenRepository.save(verificationToken);
+
+//      Формирование ссылки
+        String verificationUrl = baseUrl + "/auth/confirm?token=" + token;
+        emailService.sendVerificationEmail(user.getEmail(), user.getFirstName(), verificationUrl);
     }
 }

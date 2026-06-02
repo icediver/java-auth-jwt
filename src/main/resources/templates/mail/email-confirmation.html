@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+            color: #333;
+            line-height: 1.5;
+        }
+        .button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .footer {
+            background-color: #eee;
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Добро пожаловать!</h1>
+    </div>
+    <div class="content">
+        <p>Здравствуйте, <span th:text="${username}">пользователь</span>!</p>
+        <p>Для завершения регистрации и активации аккаунта, пожалуйста, подтвердите ваш email адрес, нажав на кнопку ниже:</p>
+        <p style="text-align: center;">
+            <a th:href="${confirmationUrl}" class="button">Подтвердить email</a>
+        </p>
+        <p>Если кнопка не работает, скопируйте ссылку в браузер:</p>
+        <p><code th:text="${confirmationUrl}"></code></p>
+        <p>Ссылка действительна в течение 24 часов.</p>
+        <p>С уважением,<br>Команда CoffeeCoder</p>
+    </div>
+    <div class="footer">
+        <p>Это письмо отправлено автоматически. Пожалуйста, не отвечайте на него.</p>
+    </div>
+</div>
+</body>
+</html>

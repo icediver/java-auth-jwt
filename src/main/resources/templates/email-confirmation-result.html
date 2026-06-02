@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Подтверждение email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e9ecef;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .success {
+            color: #28a745;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .error {
+            color: #dc3545;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<div class="card" th:switch="${status}">
+    <div th:case="'success'">
+        <div class="success">✓</div>
+        <h2>Email подтверждён!</h2>
+        <p>Ваш адрес электронной почты успешно подтверждён. Теперь вы можете войти в систему.</p>
+        <a href="/api/auth/login" class="btn">Перейти к входу</a>
+    </div>
+    <div th:case="'error'">
+        <div class="error">⚠️</div>
+        <h2>Ошибка подтверждения</h2>
+        <p th:text="${errorMessage}">Неверный или просроченный токен.</p>
+        <p>Пожалуйста, запросите повторную отправку письма или зарегистрируйтесь заново.</p>
+        <a href="/api/auth/register" class="btn">Регистрация</a>
+    </div>
+</div>
+</body>
+</html>

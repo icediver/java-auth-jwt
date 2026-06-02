@@ -34,6 +34,9 @@ public class AuthService {
 
         final User user = userService.getByLogin(authRequest.getLogin())
                 .orElseThrow(() -> new AuthException("Пользователь не найден"));
+        if (!user.isEmailConfirmed()) {
+            throw new AuthException("Email не подтвержден. Проверьте почту.");
+        }
         if (passwordEncoder.matches(authRequest.getPassword(), user.getPassword())) {
             final String accessToken = jwtProvider.generateAccessToken(user);
             final String refreshToken = jwtProvider.generateRefreshToken(user);
@@ -42,6 +45,8 @@ public class AuthService {
         } else {
             throw new AuthException("Неправильный пароль");
         }
+
+
     }
 
     public JwtResponse getAccessToken(@NonNull String refreshToken) {
