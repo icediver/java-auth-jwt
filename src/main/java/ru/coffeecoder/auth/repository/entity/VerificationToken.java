@@ -1,8 +1,9 @@
-package ru.coffeecoder.auth.entity;
+package ru.coffeecoder.auth.repository.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import ru.coffeecoder.user.repository.entity.User;
 
 import java.time.LocalDateTime;
 

@@ -5,10 +5,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import ru.coffeecoder.auth.entity.User;
-import ru.coffeecoder.auth.entity.VerificationToken;
+import ru.coffeecoder.user.repository.entity.User;
+import ru.coffeecoder.auth.repository.entity.VerificationToken;
 import ru.coffeecoder.auth.exception.AuthException;
-import ru.coffeecoder.auth.repository.UserRepository;
+import ru.coffeecoder.user.repository.UserRepository;
 import ru.coffeecoder.auth.repository.VerificationTokenRepository;
 
 import java.time.LocalDateTime;

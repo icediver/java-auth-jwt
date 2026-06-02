@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import ru.coffeecoder.auth.exception.dto.ErrorResponse;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.Calendar;
 
 @RestControllerAdvice
@@ -42,6 +43,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
         return ResponseEntity
                 .status(HttpStatus.FORBIDDEN)
-                .body(new ErrorResponse("Доступ запрещён", 403, new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(Calendar.getInstance().getTime())));
+                .body(new ErrorResponse("Доступ запрещён", 403, getDateTime()));
+    }
+
+    private String getDateTime() {
+        final LocalDateTime now = LocalDateTime.now();
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(now);
     }
 }

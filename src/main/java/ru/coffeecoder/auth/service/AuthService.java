@@ -9,8 +9,10 @@ import org.springframework.stereotype.Service;
 import ru.coffeecoder.auth.domain.JwtAuthentication;
 import ru.coffeecoder.auth.domain.JwtRequest;
 import ru.coffeecoder.auth.domain.JwtResponse;
-import ru.coffeecoder.auth.entity.User;
+import ru.coffeecoder.auth.provider.JwtProvider;
+import ru.coffeecoder.user.repository.entity.User;
 import ru.coffeecoder.auth.exception.AuthException;
+import ru.coffeecoder.user.service.UserService;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,8 +1,7 @@
-package ru.coffeecoder.auth.repository;
+package ru.coffeecoder.user.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.security.core.userdetails.UserDetails;
-import ru.coffeecoder.auth.entity.User;
+import ru.coffeecoder.user.repository.entity.User;
 
 import java.util.Optional;
 

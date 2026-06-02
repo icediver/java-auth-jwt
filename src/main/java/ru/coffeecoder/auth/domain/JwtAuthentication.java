@@ -5,7 +5,7 @@ import lombok.Setter;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import ru.coffeecoder.auth.entity.UserRole;
+import ru.coffeecoder.user.repository.entity.UserRole;
 
 import java.util.Collection;
 import java.util.Collections;

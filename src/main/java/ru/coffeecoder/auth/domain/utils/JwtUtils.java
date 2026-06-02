@@ -1,14 +1,10 @@
-package ru.coffeecoder.auth.service;
+package ru.coffeecoder.auth.domain.utils;
 
 import io.jsonwebtoken.Claims;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import ru.coffeecoder.auth.domain.JwtAuthentication;
-import ru.coffeecoder.auth.entity.UserRole;
-
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
+import ru.coffeecoder.user.repository.entity.UserRole;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class JwtUtils {

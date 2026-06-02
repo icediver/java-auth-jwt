@@ -1,4 +1,4 @@
-package ru.coffeecoder.auth.service;
+package ru.coffeecoder.auth.provider;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
@@ -8,7 +8,7 @@ import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import ru.coffeecoder.auth.entity.User;
+import ru.coffeecoder.user.repository.entity.User;
 
 import javax.crypto.SecretKey;
 import java.time.Instant;
@@ -62,6 +62,7 @@ public class JwtProvider {
 
 
     public boolean validateRefreshToken(@NonNull String refreshToken) {
+        boolean isValide = validateToken(refreshToken, jwtRefreshSecret);
         return validateToken(refreshToken, jwtRefreshSecret);
     }
 

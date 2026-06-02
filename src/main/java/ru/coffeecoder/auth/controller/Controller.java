@@ -20,6 +20,8 @@ public class Controller {
     @GetMapping("hello/user")
     public ResponseEntity<String> helloUser() {
         final JwtAuthentication authInfo = authService.getAuthInfo();
+        System.out.println("Auth: " + authInfo);
+        System.out.println("Authorities: " + authInfo.getAuthorities());
         return ResponseEntity.ok("Hello user " + authInfo.getPrincipal() + "!");
     }
 

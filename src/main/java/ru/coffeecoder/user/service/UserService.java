@@ -1,4 +1,4 @@
-package ru.coffeecoder.auth.service;
+package ru.coffeecoder.user.service;
 
 import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -6,13 +6,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import ru.coffeecoder.auth.domain.dto.RegisterRequest;
-import ru.coffeecoder.auth.entity.User;
-import ru.coffeecoder.auth.entity.UserRole;
-import ru.coffeecoder.auth.entity.VerificationToken;
+import ru.coffeecoder.auth.controller.dto.RegisterRequest;
+import ru.coffeecoder.user.repository.entity.User;
+import ru.coffeecoder.user.repository.entity.UserRole;
+import ru.coffeecoder.auth.repository.entity.VerificationToken;
 import ru.coffeecoder.auth.exception.AuthException;
-import ru.coffeecoder.auth.repository.UserRepository;
+import ru.coffeecoder.user.repository.UserRepository;
 import ru.coffeecoder.auth.repository.VerificationTokenRepository;
+import ru.coffeecoder.auth.service.EmailService;
 
 import java.time.LocalDateTime;
 import java.util.*;

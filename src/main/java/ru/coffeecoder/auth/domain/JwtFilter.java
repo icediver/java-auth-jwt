@@ -10,8 +10,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
-import ru.coffeecoder.auth.service.JwtProvider;
-import ru.coffeecoder.auth.service.JwtUtils;
+import ru.coffeecoder.auth.provider.JwtProvider;
+import ru.coffeecoder.auth.domain.utils.JwtUtils;
 
 import java.io.IOException;
 

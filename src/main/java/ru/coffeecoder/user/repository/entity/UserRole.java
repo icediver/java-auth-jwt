@@ -1,4 +1,4 @@
-package ru.coffeecoder.auth.entity;
+package ru.coffeecoder.user.repository.entity;
 
 import org.springframework.security.core.GrantedAuthority;
 

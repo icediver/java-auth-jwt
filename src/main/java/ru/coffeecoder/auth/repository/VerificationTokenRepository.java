@@ -1,7 +1,7 @@
 package ru.coffeecoder.auth.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import ru.coffeecoder.auth.entity.VerificationToken;
+import ru.coffeecoder.auth.repository.entity.VerificationToken;
 
 import java.util.Optional;
 

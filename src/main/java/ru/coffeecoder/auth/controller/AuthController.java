@@ -2,21 +2,15 @@ package ru.coffeecoder.auth.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ru.coffeecoder.auth.domain.JwtRequest;
 import ru.coffeecoder.auth.domain.JwtResponse;
 import ru.coffeecoder.auth.domain.RefreshJwtRequest;
-import ru.coffeecoder.auth.domain.dto.RegisterRequest;
-import ru.coffeecoder.auth.entity.User;
-import ru.coffeecoder.auth.entity.VerificationToken;
-import ru.coffeecoder.auth.exception.AuthException;
-import ru.coffeecoder.auth.repository.UserRepository;
+import ru.coffeecoder.auth.controller.dto.RegisterRequest;
+import ru.coffeecoder.user.repository.UserRepository;
 import ru.coffeecoder.auth.repository.VerificationTokenRepository;
 import ru.coffeecoder.auth.service.AuthService;
-import ru.coffeecoder.auth.service.UserService;
-
-import java.time.LocalDateTime;
+import ru.coffeecoder.user.service.UserService;
 
 @RestController
 @RequestMapping("api/auth")
@@ -58,23 +52,5 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body("Пользователь успешно зарегистрирован");
     }
 
-   /* @GetMapping("confirm")
-    public String confirmEmail(@RequestParam("token") String token, Model model) {
-        try {
-            VerificationToken verificationToken = tokenRepository.findByToken(token)
-                    .orElseThrow(() -> new AuthException("Неверный или просроченный токен"));
-            if (verificationToken.getExpiryDate().isBefore(LocalDateTime.now())) {
-                throw new AuthException("Токен подтверждения истек");
-            }
-            User user = verificationToken.getUser();
-            user.setEmailConfirmed(true);
-            userRepository.save(user);
-            tokenRepository.delete(verificationToken);
-            model.addAttribute("status", "success");
-        } catch (AuthException e) {
-            model.addAttribute("status", "error");
-            model.addAttribute("errorMessage", e.getMessage());
-        }
-        return "email-confirmation-result";
-    }*/
+
 }

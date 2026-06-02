@@ -1,4 +1,4 @@
-package ru.coffeecoder.auth.domain.dto;
+package ru.coffeecoder.auth.controller.dto;
 
 import lombok.Data;
 
